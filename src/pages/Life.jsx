@@ -34,6 +34,11 @@ function MomentTile({ moment, onOpen }) {
           src={coverUrl}
           alt=""
           loading="lazy"
+          style={
+            moment.coverPosition
+              ? { objectPosition: moment.coverPosition }
+              : undefined
+          }
           onError={() => setImgFailed(true)}
         />
       ) : (
@@ -41,8 +46,8 @@ function MomentTile({ moment, onOpen }) {
           <span>{categoryIcons[moment.category] || '✨'}</span>
         </div>
       )}
+      <span className="chip tile-category">{moment.category}</span>
       <div className="tile-overlay">
-        <span className="chip">{moment.category}</span>
         <h2>{moment.title}</h2>
         <p>
           {moment.place} · {moment.date}
