@@ -1,0 +1,20 @@
+[
+  {
+    "institution": "Indian Institute of Technology (Indian School of Mines), Dhanbad",
+    "degree": "B.Tech in Computer Science and Engineering",
+    "period": "2023 — Expected May 2027",
+    "location": "Dhanbad, Jharkhand",
+    "gpa": "9.14 / 10.00",
+    "coursework": [
+      "Data Structures & Algorithms",
+      "Operating Systems",
+      "Object-Oriented Programming",
+      "Probability & Statistics",
+      "Theory of Computation",
+      "Computer Architecture",
+      "DBMS",
+      "Compiler Design",
+      "Computer Networks"
+    ]
+  }
+]

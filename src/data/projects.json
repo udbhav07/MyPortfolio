@@ -1,0 +1,25 @@
+[
+  {
+    "name": "ACCESS AI",
+    "subtitle": "AI-powered web accessibility tool · Team Project",
+    "stack": ["Flask", "BeautifulSoup", "Python", "HTML", "CSS", "JavaScript"],
+    "link": "",
+    "github": "",
+    "points": [
+      "Built an AI-powered web accessibility tool to detect and remediate issues such as missing alt text, incorrect form labels, and low-contrast elements.",
+      "Implemented automated website analysis using BeautifulSoup to identify accessibility violations through HTML parsing and DOM inspection.",
+      "Developed a visual validation system comparing original and modified webpages — preserving UI consistency while applying accessibility enhancements."
+    ]
+  },
+  {
+    "name": "Comprehensive Movie Website",
+    "subtitle": "Full-stack movie discovery platform",
+    "stack": ["HTML", "CSS", "JavaScript", "Firebase", "Bootstrap", "TMDB API"],
+    "link": "",
+    "github": "",
+    "points": [
+      "Developed a full-stack movie discovery platform integrating the TMDB API for real-time movie information, search, genre filtering, and trending recommendations.",
+      "Implemented Firebase Authentication, personalized watchlists, and movie rating functionality to enhance user engagement."
+    ]
+  }
+]

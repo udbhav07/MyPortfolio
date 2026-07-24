@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Cooking",
+    "icon": "🍳",
+    "detail": "Represented IIT (ISM) at the Inter IIT Cultural Meet culinary competition — I take my food very seriously."
+  },
+  {
+    "name": "Travelling",
+    "icon": "🧭",
+    "detail": "Always planning the next trip — mountains, beaches, street food trails. Check out my trips page!"
+  },
+  {
+    "name": "Competitive Programming",
+    "icon": "⚔️",
+    "detail": "400+ problems across LeetCode and Codeforces. Nothing beats the rush of a hard problem clicking."
+  },
+  {
+    "name": "Event Organizing",
+    "icon": "🎉",
+    "detail": "From Srijan to Gymkhana events — I love bringing people together and making things happen."
+  },
+  {
+    "name": "Movies & Shows",
+    "icon": "🎬",
+    "detail": "Big movie buff — I even built my own movie discovery website to keep track of what to watch."
+  }
+]
