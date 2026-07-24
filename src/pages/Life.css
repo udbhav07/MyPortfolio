@@ -1,0 +1,161 @@
+.life-eyebrow {
+  font-family: var(--font-mono);
+  color: var(--accent-2);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.life-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.life-intro {
+  color: var(--muted);
+  max-width: 560px;
+  margin-bottom: 22px;
+}
+
+.life-insta {
+  margin-bottom: 34px;
+}
+
+/* ---- category filters ---- */
+.life-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 7px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--accent-2);
+}
+
+.filter-btn.active {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #0a0a14;
+  font-weight: 600;
+}
+
+/* ---- bento grid ---- */
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-auto-rows: 190px;
+  grid-auto-flow: dense; /* backfills gaps left by big/wide tiles */
+  gap: 16px;
+}
+
+.moment-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.moment-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
+.tile-big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.tile-wide {
+  grid-column: span 2;
+}
+
+/* on narrow screens everything becomes a normal tile */
+@media (max-width: 560px) {
+  .tile-big,
+  .tile-wide {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+.moment-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.moment-tile:hover img {
+  transform: scale(1.06);
+}
+
+.tile-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.18),
+    rgba(34, 211, 238, 0.1)
+  );
+}
+
+.tile-fallback span {
+  font-size: 2.4rem;
+  opacity: 0.8;
+}
+
+.tile-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 56px 16px 14px;
+  background: linear-gradient(
+    transparent,
+    rgba(5, 5, 12, 0.55) 35%,
+    rgba(5, 5, 12, 0.96)
+  );
+}
+
+.tile-overlay .chip {
+  background: rgba(5, 5, 12, 0.65);
+  border-color: rgba(34, 211, 238, 0.55);
+}
+
+.tile-overlay h2 {
+  font-size: 1.05rem;
+  margin-top: 8px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+.tile-overlay p {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #cfcfe0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

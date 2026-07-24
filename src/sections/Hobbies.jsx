@@ -23,10 +23,10 @@ export default function Hobbies() {
         <div className="card hobby-cta">
           <div>
             <h3>Wander often, wonder always 🌍</h3>
-            <p>Photos and stories from the places I've been.</p>
+            <p>Trips, treks, hackathons — photos and stories from all of it.</p>
           </div>
-          <Link className="btn btn-primary" to="/trips">
-            Explore my trips →
+          <Link className="btn btn-primary" to="/life">
+            Explore my life →
           </Link>
         </div>
       </div>

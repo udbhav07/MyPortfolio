@@ -31,6 +31,14 @@ export default function Hero() {
         <div className="hero-actions">
           <a
             className="btn btn-primary"
+            href={profile.links.resume}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Resume 📄
+          </a>
+          <a
+            className="btn btn-ghost"
             href={profile.links.github}
             target="_blank"
             rel="noreferrer"
@@ -48,8 +56,8 @@ export default function Hero() {
           <a className="btn btn-ghost" href={`mailto:${profile.email}`}>
             Email me
           </a>
-          <Link className="btn btn-ghost" to="/trips">
-            My trips →
+          <Link className="btn btn-ghost" to="/life">
+            Life beyond code →
           </Link>
         </div>
       </div>

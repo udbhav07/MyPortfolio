@@ -14,10 +14,13 @@ export default function Lightbox({ photos, startIndex, onClose }) {
       if (e.key === 'ArrowRight') setIndex((i) => (i + 1) % photos.length)
     }
     window.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden' // stop the page scrolling behind
+    // stop the page scrolling behind; restore whatever was there before
+    // (matters when the lightbox opens on top of a modal that already locked scroll)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     return () => {
       window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
+      document.body.style.overflow = prevOverflow
     }
   }, [photos.length, onClose])
 

@@ -40,8 +40,8 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
-          <NavLink to="/trips" className="nav-trips" onClick={close}>
-            Trips
+          <NavLink to="/life" className="nav-trips" onClick={close}>
+            Life
           </NavLink>
         </div>
       </nav>

@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
-import Trips from './pages/Trips.jsx'
+import Life from './pages/Life.jsx'
 
 // Scrolls to the top on route change, or to the section when the URL has a #hash
 function ScrollManager() {
@@ -30,7 +30,9 @@ export default function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/trips" element={<Trips />} />
+        <Route path="/life" element={<Life />} />
+        {/* old URL still works if anyone bookmarked it */}
+        <Route path="/trips" element={<Navigate to="/life" replace />} />
       </Routes>
       <Footer />
     </>

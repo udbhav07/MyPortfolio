@@ -1,0 +1,52 @@
+{
+  "_readme": "HOW TO ADD A MOMENT: 1) Create a folder public/photos/life/<slug>/ and drop photos in it. 2) Add/edit an entry below — 'photos' lists the filenames inside that folder, 'cover' picks which photo shows on the grid tile (defaults to the first photo), 'category' is a free label (Trip, Hackathon, Competition, Work, Fest...) and becomes a filter chip automatically, 'size' makes the tile bigger in the grid: 'big' (2x2), 'wide' (2x1), or omit for normal. Missing photos show as styled placeholder tiles.",
+  "moments": [
+    {
+      "slug": "north-sikkim",
+      "category": "Trip",
+      "size": "big",
+      "title": "North Sikkim",
+      "place": "Lachen · Lachung · Gurudongmar, Sikkim",
+      "date": "March 2025",
+      "cover": "gurudongmar-lake.jpg",
+      "story": "Standing at 17,800 ft beside the frozen blue of Gurudongmar Lake, snowball fights in the valley, prayer flags over half-frozen waterfalls — North Sikkim felt like a different planet.",
+      "photos": [
+        "gurudongmar-lake.jpg",
+        "snow-valley.jpg",
+        "waterfall-bridge.jpg"
+      ]
+    },
+    {
+      "slug": "manali",
+      "category": "Trip",
+      "size": "wide",
+      "title": "Manali",
+      "place": "Manali, Himachal Pradesh",
+      "date": "2025",
+      "cover": "group-selfie.jpg",
+      "story": "Through the Atal Tunnel to snow-covered valleys, snow fights with the squad, and mall road evenings — the kind of trip you keep replaying on the way back.",
+      "photos": ["group-selfie.jpg", "atal-tunnel.jpg", "snow-mountains.jpg"]
+    },
+    {
+      "slug": "amazon-internship",
+      "category": "Work",
+      "size": "wide",
+      "title": "Amazon SDE Internship",
+      "place": "Hyderabad, India",
+      "date": "May — Jul 2026",
+      "cover": "",
+      "story": "Two months at Amazon Pay — shipping an analytics platform, demo days, great mentors, and the badge photo that made it all feel real.",
+      "photos": ["office.jpg", "team.jpg", "campus.jpg", "badge.jpg"]
+    },
+    {
+      "slug": "inter-iit-kanpur",
+      "category": "Competition",
+      "title": "Inter IIT Cultural Meet",
+      "place": "IIT Kanpur",
+      "date": "2025",
+      "cover": "",
+      "story": "Representing IIT (ISM) in the culinary competition — cooking under pressure, meeting folks from every IIT, and bringing campus pride to the plate.",
+      "photos": ["team.jpg", "dish.jpg", "campus.jpg"]
+    }
+  ]
+}
