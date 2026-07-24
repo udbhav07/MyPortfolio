@@ -1,16 +1,43 @@
-# React + Vite
+# Udbhav Sai Kukkadapu — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with **React + Vite**. Dark developer theme, fully
+data-driven: all content lives in JSON files, so updating the site never
+requires touching component code.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev       # dev server with hot reload
+npm run build     # production build → dist/
+npm run preview   # serve the production build locally
+npm run lint      # ESLint
+```
 
-## React Compiler
+## Where things live
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| What | Where |
+|---|---|
+| All text content (resume, hobbies, trips) | `src/data/*.json` |
+| Design tokens (colors, fonts, spacing) | `src/index.css` `:root` block |
+| Reusable components (Navbar, Lightbox, …) | `src/components/` |
+| Home page sections (Hero, Experience, …) | `src/sections/` |
+| Pages (`/` and `/trips`) | `src/pages/` |
+| Trip photos | `public/photos/trips/<slug>/` |
 
-## Expanding the ESLint configuration
+## Updating content
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Resume changes** → edit the matching file in `src/data/` (e.g. a new
+  internship goes in `experience.json`). The UI renders whatever is there.
+- **New trip** → add an entry to `src/data/trips.json`, create
+  `public/photos/trips/<slug>/`, drop photos in, list their filenames in the
+  entry's `photos` array. Missing photos render as placeholder tiles.
+
+## Deploying (Vercel)
+
+1. Push this repo to GitHub
+2. Go to [vercel.com](https://vercel.com) → **Add New Project** → import this repo
+3. Vercel auto-detects Vite — accept the defaults and deploy
+
+Every push to `main` auto-deploys after that. `vercel.json` contains the SPA
+rewrite so direct links to `/trips` work.

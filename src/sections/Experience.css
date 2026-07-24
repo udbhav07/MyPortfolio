@@ -1,0 +1,83 @@
+.exp-timeline {
+  position: relative;
+  padding-left: 24px;
+  border-left: 2px solid var(--border);
+}
+
+.exp-card {
+  position: relative;
+  padding: 30px;
+}
+
+/* timeline dot */
+.exp-card::before {
+  content: '';
+  position: absolute;
+  left: -31px;
+  top: 38px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gradient);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.exp-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.exp-team {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.exp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.exp-stack {
+  margin-bottom: 20px;
+}
+
+.exp-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-highlights li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.exp-highlights li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--accent-2);
+}
+
+.exp-cert {
+  display: inline-block;
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-2);
+  border-bottom: 1px dashed var(--accent-2);
+}
