@@ -1,5 +1,18 @@
 [
   {
+    "name": "foldrive",
+    "subtitle": "Two-way file sync CLI for Google Drive",
+    "stack": ["Python", "Google Drive REST API", "OAuth 2.0", "pytest"],
+    "link": "",
+    "github": "https://github.com/udbhav07/foldrive",
+    "points": [
+      "Built a two-way sync tool pairing any local folder with any Google Drive folder — a mapping Google's own Drive for Desktop can't do — with git-style push/pull/status and per-folder schedules.",
+      "Designed a three-way diff engine (local vs remote vs last-synced state) that resolves additions, edits, deletions, and bidirectional conflicts without data loss.",
+      "Built crash- and network-resilient sync: interrupted runs resume from the last committed file, and offline periods self-heal on reconnect without duplicate transfers or data loss.",
+      "Cut repeat-sync cost by 178× (25 s → 0.14 s on a 336-file, 513 MiB folder) by re-hashing only files whose size or mtime changed, and eliminated redundant transfers through checksum matching of files already identical on both sides."
+    ]
+  },
+  {
     "name": "ACCESS AI",
     "subtitle": "AI-powered web accessibility tool · Team Project",
     "stack": ["Flask", "BeautifulSoup", "Python", "HTML", "CSS", "JavaScript"],
