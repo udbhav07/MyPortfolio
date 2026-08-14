@@ -3,6 +3,7 @@ import lifeData from '../data/life.json'
 import profile from '../data/profile.json'
 import MomentModal from '../components/MomentModal.jsx'
 import Reveal from '../components/Reveal.jsx'
+import usePageMeta from '../hooks/usePageMeta.js'
 import './Life.css'
 
 const categoryIcons = {
@@ -60,6 +61,12 @@ function MomentTile({ moment, onOpen }) {
 export default function Life() {
   const [filter, setFilter] = useState('All')
   const [active, setActive] = useState(null) // the moment open in the modal
+
+  usePageMeta({
+    title: 'Life — Udbhav Sai Kukkadapu',
+    description:
+      'Trips, treks, hackathons and competitions — photos and stories from Udbhav Sai Kukkadapu beyond the code.',
+  })
 
   // build the filter list from whatever categories exist in the data
   const categories = ['All', ...new Set(lifeData.moments.map((m) => m.category))]

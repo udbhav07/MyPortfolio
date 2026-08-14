@@ -2,14 +2,104 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ==========================================================
+         SEO. Everything below is what a crawler reads BEFORE any
+         JavaScript runs, so it must describe the site on its own.
+         The absolute URLs must stay absolute (crawlers require it)
+         and must match the live origin — if the domain ever
+         changes, update it here, in public/sitemap.xml and in
+         public/robots.txt together.
+         ========================================================== -->
+
+    <title>Udbhav Sai Kukkadapu — Software Engineer | IIT (ISM) Dhanbad</title>
+    <meta
+      name="description"
+      content="Udbhav Sai Kukkadapu — Computer Science undergrad at IIT (ISM) Dhanbad and Amazon Pay SDE intern. Creator of foldrive, a two-way Google Drive sync CLI. Projects, experience and travels."
+    />
+    <link rel="canonical" href="https://udbhavsai07.vercel.app/" />
+    <meta name="author" content="Udbhav Sai Kukkadapu" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <!-- link previews on LinkedIn, WhatsApp, Slack, X -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Udbhav Sai Kukkadapu" />
+    <meta property="og:title" content="Udbhav Sai Kukkadapu — Software Engineer | IIT (ISM) Dhanbad" />
+    <meta
+      property="og:description"
+      content="CSE undergrad at IIT (ISM) Dhanbad and Amazon Pay SDE intern. Creator of foldrive, a two-way Google Drive sync CLI."
+    />
+    <meta property="og:url" content="https://udbhavsai07.vercel.app/" />
+    <meta property="og:image" content="https://udbhavsai07.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Udbhav Sai Kukkadapu — software engineer portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Udbhav" />
+    <meta property="profile:last_name" content="Sai Kukkadapu" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Udbhav Sai Kukkadapu — Software Engineer | IIT (ISM) Dhanbad" />
+    <meta
+      name="twitter:description"
+      content="CSE undergrad at IIT (ISM) Dhanbad and Amazon Pay SDE intern. Creator of foldrive, a two-way Google Drive sync CLI."
+    />
+    <meta name="twitter:image" content="https://udbhavsai07.vercel.app/og-image.jpg" />
+
+    <!-- Structured data: tells Google this site IS a person, and which
+         accounts are the same person. This is what powers a knowledge
+         panel and the "profiles" cluster for a name search. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://udbhavsai07.vercel.app/#person",
+        "name": "Udbhav Sai Kukkadapu",
+        "givenName": "Udbhav",
+        "familyName": "Kukkadapu",
+        "url": "https://udbhavsai07.vercel.app/",
+        "email": "mailto:udbhavsai.k@gmail.com",
+        "jobTitle": "Software Development Engineer Intern",
+        "description": "Computer Science undergraduate at IIT (ISM) Dhanbad and Amazon Pay SDE intern, building event-driven backend systems and developer tools.",
+        "nationality": "Indian",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Indian Institute of Technology (Indian School of Mines), Dhanbad",
+          "sameAs": "https://www.iitism.ac.in/"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Amazon",
+          "sameAs": "https://www.amazon.com/"
+        },
+        "knowsAbout": [
+          "Software Engineering",
+          "Distributed Systems",
+          "Event-Driven Architecture",
+          "System Design",
+          "Python",
+          "TypeScript",
+          "React",
+          "Node.js",
+          "AWS Lambda",
+          "DynamoDB",
+          "REST APIs"
+        ],
+        "sameAs": [
+          "https://github.com/udbhav07",
+          "https://www.linkedin.com/in/udbhav-sai-kukkadapu-a36a93287/",
+          "https://www.instagram.com/udbhavsai07/",
+          "https://pypi.org/project/foldrive/"
+        ]
+      }
+    </script>
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0a0a14" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Udbhav Sai Kukkadapu — CSE undergrad at IIT (ISM) Dhanbad, Amazon SDE Intern. Portfolio, projects, and travels." />
-    <meta name="theme-color" content="#0a0a14" />
-    <title>Udbhav Sai Kukkadapu — Portfolio</title>
   </head>
   <body>
     <div id="root"></div>
