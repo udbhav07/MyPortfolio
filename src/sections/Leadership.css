@@ -1,6 +1,6 @@
 .lead-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -11,23 +11,23 @@
 }
 
 .lead-icon {
-  font-size: 1.7rem;
+  font-size: 1.9rem;
   line-height: 1;
 }
 
 .lead-card h3 {
-  font-size: 1rem;
+  font-size: 1.12rem;
   margin-bottom: 4px;
 }
 
 .lead-org {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent-2);
+  font-size: 0.87rem;
+  color: var(--accent);
   margin-bottom: 10px;
 }
 
 .lead-detail {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 1.01rem;
 }

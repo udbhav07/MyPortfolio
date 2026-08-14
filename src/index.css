@@ -1,127 +1,184 @@
 :root {
   /* -- design tokens: change these, whole site follows -- */
-  --bg: #0a0a14;
-  --bg-soft: #12121f;
-  --card: rgba(255, 255, 255, 0.04);
-  --border: rgba(255, 255, 255, 0.1);
-  --text: #e8e8f0;
-  --muted: #9a9ab0;
-  --accent-1: #8b5cf6;   /* violet */
-  --accent-2: #22d3ee;   /* cyan   */
-  --gradient: linear-gradient(120deg, var(--accent-1), var(--accent-2));
+  --bg: #100d0a; /* warm base the mesh sits on, never flat neutral black */
+  --bg-soft: #1a1611;
+  --text: #ffffff;
+  --muted: #d6cfc4; /* warm off-white; still text, never a disabled state */
+  --accent: #f0a35c;
+  --accent-soft: rgba(240, 163, 92, 0.16);
+  --border: rgba(255, 255, 255, 0.14);
+  --rule: rgba(255, 255, 255, 0.16);
+
+  /* -- glass: the iOS recipe --
+     saturate() is the part people leave out. Blur alone turns whatever is
+     behind the panel to grey mud; boosting saturation first is what makes
+     the colour bleed through and read as frosted glass instead of plastic. */
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(255, 255, 255, 0.085);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-blur: blur(28px) saturate(180%);
+  /* the inset highlight is the specular top edge that sells it as a surface
+     catching light, rather than a flat translucent rectangle */
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
 
   --font-head: 'Sora', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --radius: 16px;
-  --maxw: 1100px;
+  --radius: 18px; /* generous, the way iOS panels are */
+  --radius-sm: 12px;
+  --maxw: 1140px;
+}
+
+/* 17px base — iOS body size. Everything sized in rem scales with it, so this
+   single line lifts the whole page at once. */
+html {
+  font-size: 106.25%;
+  scroll-behavior: smooth;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
-
 body {
+  position: relative;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; }
+/* Film grain instead of a colour wash. A flat dark field reads as dead screen;
+   a faint noise layer gives it the tooth of printed paper, which is the one
+   texture a generated gradient never has.
+
+   Fixed, so the grain stays put while the page scrolls past it — grain that
+   scrolls with content reads as dirt on the page rather than on the lens. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.18; }
 
 a { color: inherit; text-decoration: none; }
 
 img { max-width: 100%; display: block; }
 
 /* -- shared utilities -- */
-.container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-
-.gradient-text {
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* gutters shrink with the viewport instead of eating a phone's width */
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 26px);
 }
 
+.accent-text { color: var(--accent); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* the glass surface, reused by every panel on the site */
 .card {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
-  backdrop-filter: blur(12px);
+  box-shadow: var(--glass-shadow);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 22px;
-  border-radius: 999px;
-  font-family: var(--font-head);
+  padding: 13px 24px;
+  border-radius: 999px; /* iOS capsule */
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.92rem;
-  border: 1px solid var(--border);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  font-size: 0.98rem;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .btn:hover {
+  background: var(--glass-bg-strong);
   transform: translateY(-2px);
 }
 
 .btn-primary {
-  background: var(--gradient);
-  color: #0a0a14;
-  border: none;
+  background: var(--text);
+  color: #0b0b0c;
+  border-color: transparent;
 }
 
 .btn-primary:hover {
-  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.35);
+  background: #fff;
 }
 
 .btn-ghost:hover {
-  border-color: var(--accent-2);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* -- page sections -- */
 .section {
-  padding: 90px 0;
-  scroll-margin-top: 70px; /* anchors land below the sticky navbar */
+  padding: clamp(58px, 9vw, 110px) 0;
+  scroll-margin-top: 92px; /* anchors land below the floating navbar */
 }
 
 .section-head {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 42px;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 48px;
 }
 
 .section-index {
   font-family: var(--font-mono);
-  color: var(--accent-2);
-  font-size: 0.95rem;
+  color: var(--accent);
+  font-size: 1rem;
 }
 
 .section-title {
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
   white-space: nowrap;
 }
 
 .section-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--border), transparent);
+  background: var(--rule);
 }
 
 /* -- tech chip -- */
 .chip {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--accent-2);
-  background: rgba(34, 211, 238, 0.08);
-  border: 1px solid rgba(34, 211, 238, 0.22);
-  padding: 4px 12px;
+  font-size: 0.84rem;
+  color: var(--text);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  padding: 5px 13px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -129,7 +186,7 @@ img { max-width: 100%; display: block; }
 .chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 9px;
 }
 
 /* -- scroll reveal -- */
@@ -142,4 +199,20 @@ img { max-width: 100%; display: block; }
 .reveal-visible {
   opacity: 1;
   transform: none;
+}
+
+/* ---- phones ---- */
+@media (max-width: 560px) {
+  /* the 17px base is generous on a narrow screen; step it back so long words
+     stop forcing horizontal scroll, without touching any per-element size */
+  html { font-size: 100%; }
+
+  .section-head { gap: 12px; margin-bottom: 32px; }
+  .section-title { white-space: normal; } /* long titles wrap instead of overflowing */
+  .btn { padding: 11px 18px; font-size: 0.94rem; }
+  .chip { font-size: 0.8rem; padding: 4px 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .btn { transition: none; }
 }

@@ -20,7 +20,7 @@ export default function Navbar() {
     <header className="navbar">
       <nav className="navbar-inner container">
         <Link to="/" className="brand" onClick={close}>
-          <span className="gradient-text">{profile.firstName}</span>
+          <span className="accent-text">{profile.firstName}</span>
           <span className="brand-dot">.</span>
         </Link>
 

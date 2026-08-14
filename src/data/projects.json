@@ -3,9 +3,11 @@
     "name": "foldrive",
     "subtitle": "Two-way Google Drive file sync engine",
     "featured": true,
+    "install": "pip3 install foldrive",
     "stack": ["Python", "Google Drive REST API", "OAuth 2.0", "pytest"],
     "link": "",
     "github": "https://github.com/udbhav07/foldrive",
+    "pypi": "https://pypi.org/project/foldrive/",
     "points": [
       {
         "heading": "Started from a gap in Google's own product, not a tutorial.",

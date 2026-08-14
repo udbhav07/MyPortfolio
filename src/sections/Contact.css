@@ -6,7 +6,7 @@
 }
 
 .contact-box h3 {
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: clamp(1.57rem, 3vw, 2.24rem);
   margin-bottom: 14px;
 }
 
@@ -25,5 +25,5 @@
 
 .contact-location {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 1.01rem;
 }

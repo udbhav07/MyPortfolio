@@ -1,6 +1,6 @@
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 24px;
   /* each card sizes to its own content, so expanding one doesn't stretch
      the collapsed cards next to it */
@@ -25,32 +25,94 @@
 
 .project-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(139, 92, 246, 0.45);
+  border-color: var(--accent);
+}
+
+/* name and install capsule share a baseline; the capsule wraps under the name
+   rather than squeezing it when the card is narrow */
+.project-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.install-cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--accent);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.install-cmd:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.install-cmd:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.install-cmd code {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  letter-spacing: -0.01em;
+}
+
+.install-icon {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.install-cmd:hover .install-icon {
+  color: var(--accent);
+}
+
+/* announced to screen readers; the tick already carries it visually */
+.install-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .project-card h3 {
-  font-size: 1.1rem;
+  font-size: 1.23rem;
   margin-bottom: 4px;
 }
 
 .project-subtitle {
-  color: var(--accent-2);
+  color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   margin-bottom: 16px;
 }
 
 .project-card.featured {
   padding: 34px;
-  border-color: rgba(139, 92, 246, 0.3);
+  border-color: var(--accent);
 }
 
 .project-card.featured h3 {
-  font-size: 1.45rem;
+  font-size: 1.62rem;
 }
 
 .project-card.featured .project-subtitle {
-  font-size: 0.9rem;
+  font-size: 1.01rem;
   margin-bottom: 20px;
 }
 
@@ -69,14 +131,14 @@
 .project-points li {
   position: relative;
   padding-left: 20px;
-  font-size: 0.92rem;
+  font-size: 1.03rem;
 }
 
 .project-points li::before {
   content: '▹';
   position: absolute;
   left: 0;
-  color: var(--accent-1);
+  color: var(--accent);
 }
 
 /* the headline of a point — always visible, even when its content is closed */
@@ -105,20 +167,20 @@
 }
 
 .point-toggle:hover {
-  color: var(--accent-2);
+  color: var(--accent);
 }
 
 .point-toggle:focus-visible {
-  outline: 2px solid var(--accent-1);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
   border-radius: 6px;
 }
 
 .toggle-caret {
   flex-shrink: 0;
-  font-size: 1.4rem;
+  font-size: 1.57rem;
   line-height: 0.6; /* keeps the taller glyph from growing the row's height */
-  color: var(--accent-2);
+  color: var(--accent);
   transition: transform 0.25s ease;
 }
 
@@ -163,11 +225,24 @@
   gap: 16px;
   margin-top: 16px;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 .project-links a {
-  color: var(--accent-2);
+  color: var(--accent);
+}
+
+/* ---- phones ---- */
+@media (max-width: 560px) {
+  .project-card { padding: 22px 18px; }
+  .project-card.featured { padding: 24px 20px; }
+  .project-card.featured h3 { font-size: 1.4rem; }
+
+  /* hover lift is meaningless on touch and only causes jitter while scrolling */
+  .project-card:hover { transform: none; }
+
+  .install-cmd { padding: 6px 12px; }
+  .install-cmd code { font-size: 0.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

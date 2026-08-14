@@ -12,7 +12,7 @@
 }
 
 .edu-card h3 {
-  font-size: 1.15rem;
+  font-size: 1.29rem;
   margin-bottom: 4px;
 }
 
@@ -30,17 +30,17 @@
 .edu-gpa {
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: 1.25rem;
+  font-size: 1.4rem;
 }
 
 .edu-period {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 .edu-course-label {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--muted);
   margin-bottom: 10px;
 }

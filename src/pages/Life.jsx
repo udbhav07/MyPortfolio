@@ -79,7 +79,7 @@ export default function Life() {
     <main className="life-page">
       <div className="container section">
         <p className="life-eyebrow">Beyond the code</p>
-        <h1 className="life-title gradient-text">Life</h1>
+        <h1 className="life-title accent-text">Life</h1>
         <p className="life-intro">
           Trips, treks, hackathons, competitions — the moments that don't fit
           on a résumé but make the person behind it.

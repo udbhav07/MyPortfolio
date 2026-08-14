@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(5, 5, 12, 0.92);
+  background: rgba(9, 9, 10, 0.92);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -25,7 +25,7 @@
   border-radius: 50%;
   width: 44px;
   height: 44px;
-  font-size: 1.4rem;
+  font-size: 1.57rem;
   line-height: 1;
   cursor: pointer;
   display: flex;
@@ -56,6 +56,6 @@
   position: absolute;
   bottom: 20px;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--muted);
 }

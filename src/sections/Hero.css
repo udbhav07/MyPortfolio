@@ -1,94 +1,112 @@
 .hero {
   position: relative;
-  overflow: hidden;
-  /* full viewport height minus the 64px navbar */
-  min-height: calc(100vh - 64px);
+  /* viewport minus the floating navbar's 60px capsule and its 14px inset */
+  min-height: calc(100vh - 88px);
   display: flex;
   align-items: center;
 }
 
 .hero-inner {
-  position: relative; /* sits above the background blobs */
-  z-index: 1;
-  padding-top: 40px;
-  padding-bottom: 40px;
+  padding-top: 48px;
+  padding-bottom: 48px;
 }
 
 .hero-eyebrow {
-  font-family: var(--font-mono);
-  color: var(--accent-2);
-  font-size: 0.95rem;
-  margin-bottom: 14px;
+  margin-bottom: 24px;
 }
 
 .hero-name {
-  font-size: clamp(2.4rem, 7vw, 4.5rem);
-  font-weight: 800;
-  margin-bottom: 10px;
+  font-size: clamp(3.1rem, 10.5vw, 6.4rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  max-width: 12ch; /* breaks after "Sai" at every size the clamp produces */
+  text-wrap: balance;
 }
 
+.hero-rule {
+  width: 72px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  margin: 32px 0 24px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+/* the rotating role, sitting in its own glass capsule */
 .hero-role {
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  color: var(--text);
-  font-weight: 600;
-  margin-bottom: 22px;
-  animation: fade-up 0.45s ease both;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--accent);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  padding: 7px 16px;
+  border-radius: 999px;
+  animation: role-in 0.4s ease both;
+}
+
+.hero-location {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--muted);
 }
 
 .hero-about {
-  max-width: 620px;
+  max-width: 56ch; /* a readable measure, not a pixel guess */
+  font-size: 1.18rem;
   color: var(--muted);
-  margin-bottom: 34px;
+  line-height: 1.72;
+  margin-bottom: 42px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
 }
 
-/* ---- animated background blobs ---- */
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.blob {
-  position: absolute;
-  width: 480px;
-  height: 480px;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.35;
-}
-
-.blob-1 {
-  background: var(--accent-1);
-  top: -140px;
-  right: -100px;
-  animation: float-1 14s ease-in-out infinite alternate;
-}
-
-.blob-2 {
-  background: var(--accent-2);
-  bottom: -180px;
-  left: -140px;
-  opacity: 0.22;
-  animation: float-2 18s ease-in-out infinite alternate;
-}
-
-@keyframes float-1 {
-  from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(-60px, 50px) scale(1.15); }
-}
-
-@keyframes float-2 {
-  from { transform: translate(0, 0) scale(1.1); }
-  to   { transform: translate(70px, -40px) scale(0.95); }
-}
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(10px); }
+@keyframes role-in {
+  from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- tablets ---- */
+@media (max-width: 860px) {
+  .hero {
+    min-height: auto;
+    padding-top: 96px; /* clears the floating navbar */
+    padding-bottom: 24px;
+  }
+}
+
+/* ---- phones ---- */
+@media (max-width: 560px) {
+  /* the 12ch measure is what forces the two-line break on desktop; on a phone
+     it overflows, so the name wraps naturally instead */
+  .hero-name {
+    font-size: clamp(2.5rem, 12vw, 3.4rem);
+    max-width: 100%;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-about { font-size: 1.05rem; margin-bottom: 30px; }
+  .hero-rule { margin: 24px 0 20px; }
+
+  /* full-width taps rather than a ragged wrap of five pills */
+  .hero-actions { gap: 9px; }
+  .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-role { animation: none; }
 }

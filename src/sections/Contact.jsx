@@ -9,7 +9,7 @@ export default function Contact() {
         <SectionHeading index="08" title="Get In Touch" />
         <div className="contact-box">
           <h3>
-            Let's build something <span className="gradient-text">great</span> together.
+            Let's build something <span className="accent-text">great</span> together.
           </h3>
           <p>
             Whether it's an opportunity, a project idea, or just to say hi — my

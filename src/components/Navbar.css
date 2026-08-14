@@ -1,28 +1,43 @@
+/* the header itself is just a positioner — the glass is the capsule inside,
+   so the bar floats clear of the page edges instead of banding across them */
 .navbar {
   position: sticky;
-  top: 0;
+  top: 14px;
   z-index: 50;
-  background: rgba(10, 10, 20, 0.65); /* --bg at ~65% opacity so blur shows through */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  padding: 0 18px;
 }
 
+/* a bare flex row — the glass lives on the two capsules inside it */
 .navbar-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 64px;
+  gap: 14px;
+}
+
+/* the two floating capsules. Sized by padding rather than a fixed height, so
+   the mobile dropdown below can reshape .nav-links without fighting it. */
+.brand,
+.nav-links {
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .brand {
   font-family: var(--font-head);
-  font-size: 1.35rem;
+  font-size: 1.51rem;
   font-weight: 800;
+  line-height: 1;
 }
 
 .brand-dot {
-  color: var(--accent-2);
+  color: var(--accent);
 }
 
 .nav-toggle {
@@ -30,7 +45,7 @@
   background: none;
   border: none;
   color: var(--text);
-  font-size: 1.3rem;
+  font-size: 1.46rem;
   cursor: pointer;
 }
 
@@ -42,7 +57,7 @@
 
 .nav-links a {
   position: relative;
-  font-size: 0.92rem;
+  font-size: 1.03rem;
   font-weight: 500;
   color: var(--muted);
   transition: color 0.2s ease;
@@ -65,7 +80,7 @@
   bottom: -6px;
   height: 2px;
   width: 0;
-  background: var(--gradient);
+  background: var(--accent);
   border-radius: 2px;
   transition: width 0.25s ease;
 }
@@ -77,26 +92,46 @@
 
 .nav-trips {
   font-family: var(--font-mono);
-  color: var(--accent-2) !important;
+  color: var(--accent) !important;
 }
 
 /* ---- mobile ---- */
 @media (max-width: 860px) {
+  .navbar { padding: 0 12px; }
+
+  .brand { padding: 11px 20px; font-size: 1.3rem; }
+
+  /* the hamburger gets its own capsule, matching the brand across the bar */
   .nav-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 
   .nav-links {
     position: absolute;
-    top: 64px;
+    top: 70px;
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-    padding: 12px 24px 20px;
-    background: rgba(10, 10, 20, 0.97);
-    border-bottom: 1px solid var(--border);
+    padding: 16px 24px 20px;
+    border-radius: 22px;
+    background: rgba(16, 13, 10, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.4);
     display: none;
   }
 

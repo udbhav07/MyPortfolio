@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: rgba(5, 5, 12, 0.82);
+  background: rgba(9, 9, 10, 0.82);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -34,7 +34,7 @@
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text);
-  font-size: 1.3rem;
+  font-size: 1.46rem;
   cursor: pointer;
   transition: background 0.2s ease;
 }
@@ -44,27 +44,27 @@
 }
 
 .modal-title {
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-size: clamp(1.57rem, 3vw, 2.13rem);
   margin: 12px 0 4px;
 }
 
 .modal-meta {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   color: var(--muted);
   margin-bottom: 16px;
 }
 
 .modal-story {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1.06rem;
   margin-bottom: 24px;
   max-width: 700px;
 }
 
 .modal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
   gap: 12px;
 }
 

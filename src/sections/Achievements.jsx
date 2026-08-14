@@ -11,7 +11,7 @@ export default function Achievements() {
           {achievements.map((ach) => {
             const card = (
               <article className="card ach-card" key={ach.title}>
-                <span className="ach-stat gradient-text">{ach.stat}</span>
+                <span className="ach-stat accent-text">{ach.stat}</span>
                 <h3>{ach.title}</h3>
                 <p>{ach.detail}</p>
               </article>

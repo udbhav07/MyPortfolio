@@ -18,8 +18,8 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--gradient);
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .exp-header {
@@ -31,13 +31,13 @@
 }
 
 .exp-card h3 {
-  font-size: 1.15rem;
+  font-size: 1.29rem;
   margin-bottom: 4px;
 }
 
 .exp-team {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 1.03rem;
 }
 
 .exp-meta {
@@ -45,7 +45,7 @@
   flex-direction: column;
   align-items: flex-end;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 .exp-stack {
@@ -59,25 +59,91 @@
   gap: 12px;
 }
 
+.exp-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.exp-more:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--accent);
+}
+
+.exp-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.exp-more-caret {
+  font-size: 1.1rem;
+  line-height: 0.6;
+  transition: transform 0.25s ease;
+}
+
+/* ---- phones ---- */
+@media (max-width: 560px) {
+  .exp-timeline { padding-left: 15px; }
+  .exp-card { padding: 22px 18px; }
+
+  .exp-card::before {
+    left: -21px;
+    top: 28px;
+    width: 10px;
+    height: 10px;
+  }
+
+  /* period and location read as a row under the role, not right-aligned
+     against nothing */
+  .exp-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .exp-header { gap: 10px; margin-bottom: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-more-caret { transition: none; }
+}
+
+.exp-more[aria-expanded='true'] .exp-more-caret {
+  transform: rotate(180deg);
+}
+
 .exp-highlights li {
   position: relative;
   padding-left: 22px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1.06rem;
 }
 
 .exp-highlights li::before {
   content: '▹';
   position: absolute;
   left: 0;
-  color: var(--accent-2);
+  color: var(--accent);
 }
 
 .exp-cert {
   display: inline-block;
   margin-top: 20px;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--accent-2);
-  border-bottom: 1px dashed var(--accent-2);
+  font-size: 0.95rem;
+  color: var(--accent);
+  border-bottom: 1px dashed var(--accent);
 }

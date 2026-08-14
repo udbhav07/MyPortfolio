@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import projects from '../data/projects.json'
 import SectionHeading from '../components/SectionHeading.jsx'
 import './Projects.css'
@@ -47,6 +47,47 @@ function ProjectPoint({ point, contentId, isAlwaysOpen, startsOpen }) {
   )
 }
 
+// The install command, sitting beside the project name. Clicking it copies —
+// an install line you can't copy is decoration, so the whole capsule is the
+// button rather than a separate icon target.
+function InstallCommand({ command }) {
+  const [isCopied, setIsCopied] = useState(false)
+
+  async function copyCommand() {
+    try {
+      await navigator.clipboard.writeText(command)
+      setIsCopied(true)
+    } catch {
+      // clipboard is blocked outside a secure context — leave the label alone
+      // rather than claiming a copy that didn't happen
+    }
+  }
+
+  // reset the confirmation, and cancel the timer if the card unmounts first
+  useEffect(() => {
+    if (!isCopied) return
+    const timer = setTimeout(() => setIsCopied(false), 1600)
+    return () => clearTimeout(timer)
+  }, [isCopied])
+
+  return (
+    <button
+      type="button"
+      className="install-cmd"
+      onClick={copyCommand}
+      aria-label={`Copy install command: ${command}`}
+    >
+      <code>{command}</code>
+      <span className="install-icon" aria-hidden="true">
+        {isCopied ? '✓' : '⧉'}
+      </span>
+      <span className="install-status" role="status">
+        {isCopied ? 'Copied' : ''}
+      </span>
+    </button>
+  )
+}
+
 function ProjectCard({ project, isFeatured }) {
   // short lists are shown in full; long ones collapse point by point
   const isAlwaysOpen = project.points.length <= AUTO_SHOW_LIMIT
@@ -57,7 +98,10 @@ function ProjectCard({ project, isFeatured }) {
   return (
     <article className={`card project-card ${isFeatured ? 'featured' : ''}`}>
       <div className="project-body">
-        <h3>{project.name}</h3>
+        <div className="project-title-row">
+          <h3>{project.name}</h3>
+          {project.install && <InstallCommand command={project.install} />}
+        </div>
         <p className="project-subtitle">{project.subtitle}</p>
 
         {/* every point is a {heading, content} pair — see projects.json */}
@@ -82,7 +126,7 @@ function ProjectCard({ project, isFeatured }) {
             </span>
           ))}
         </div>
-        {(project.link || project.github) && (
+        {(project.link || project.github || project.pypi) && (
           <div className="project-links">
             {project.link && (
               <a href={project.link} target="_blank" rel="noreferrer">
@@ -92,6 +136,11 @@ function ProjectCard({ project, isFeatured }) {
             {project.github && (
               <a href={project.github} target="_blank" rel="noreferrer">
                 Code ↗
+              </a>
+            )}
+            {project.pypi && (
+              <a href={project.pypi} target="_blank" rel="noreferrer">
+                PyPI ↗
               </a>
             )}
           </div>

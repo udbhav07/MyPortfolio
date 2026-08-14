@@ -15,7 +15,7 @@ export default function Education() {
                 <p className="edu-degree">{edu.degree}</p>
               </div>
               <div className="edu-meta">
-                <span className="edu-gpa gradient-text">CGPA {edu.gpa}</span>
+                <span className="edu-gpa accent-text">CGPA {edu.gpa}</span>
                 <span className="edu-period">{edu.period}</span>
               </div>
             </div>

@@ -15,17 +15,21 @@ export default function Hero() {
 
   return (
     <section className="hero" id="home">
-      <div className="hero-bg" aria-hidden="true">
-        <div className="blob blob-1" />
-        <div className="blob blob-2" />
-      </div>
-
       <div className="container hero-inner">
-        <p className="hero-eyebrow">Hi, my name is</p>
-        <h1 className="hero-name gradient-text">{profile.name}</h1>
-        <h2 className="hero-role" key={roleIndex}>
-          {profile.roles[roleIndex]}
-        </h2>
+        <p className="eyebrow hero-eyebrow">Portfolio</p>
+
+        <h1 className="hero-name">{profile.name}</h1>
+
+        <div className="hero-rule" aria-hidden="true" />
+
+        {/* the rotating role, now a quiet mono line rather than a headline */}
+        <p className="hero-meta">
+          <span className="hero-role" key={roleIndex}>
+            {profile.roles[roleIndex]}
+          </span>
+          <span className="hero-location">{profile.location}</span>
+        </p>
+
         <p className="hero-about">{profile.about}</p>
 
         <div className="hero-actions">
@@ -35,7 +39,7 @@ export default function Hero() {
             target="_blank"
             rel="noreferrer"
           >
-            Resume 📄
+            Resume
           </a>
           <a
             className="btn btn-ghost"
@@ -54,7 +58,7 @@ export default function Hero() {
             LinkedIn
           </a>
           <a className="btn btn-ghost" href={`mailto:${profile.email}`}>
-            Email me
+            Email
           </a>
           <Link className="btn btn-ghost" to="/life">
             Life beyond code →
