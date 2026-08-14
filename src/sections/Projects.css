@@ -2,6 +2,17 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 24px;
+  /* each card sizes to its own content, so expanding one doesn't stretch
+     the collapsed cards next to it */
+  align-items: start;
+}
+
+/* the headline project(s), stacked full-width above the grid */
+.project-featured {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 24px;
 }
 
 .project-card {
@@ -29,18 +40,35 @@
   margin-bottom: 16px;
 }
 
+.project-card.featured {
+  padding: 34px;
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.project-card.featured h3 {
+  font-size: 1.45rem;
+}
+
+.project-card.featured .project-subtitle {
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+/* single column, running the full card width */
+.project-card.featured .project-points {
+  gap: 16px;
+}
+
 .project-points {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 22px;
+  gap: 12px;
 }
 
 .project-points li {
   position: relative;
   padding-left: 20px;
-  color: var(--muted);
   font-size: 0.92rem;
 }
 
@@ -49,6 +77,85 @@
   position: absolute;
   left: 0;
   color: var(--accent-1);
+}
+
+/* the headline of a point — always visible, even when its content is closed */
+.point-heading {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* the heading doubles as the toggle when the point is collapsible. full width
+   so the whole row is a hit target, not just the words. */
+.point-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.point-toggle:hover {
+  color: var(--accent-2);
+}
+
+.point-toggle:focus-visible {
+  outline: 2px solid var(--accent-1);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.toggle-caret {
+  flex-shrink: 0;
+  font-size: 1.4rem;
+  line-height: 0.6; /* keeps the taller glyph from growing the row's height */
+  color: var(--accent-2);
+  transition: transform 0.25s ease;
+}
+
+.project-points li.open .toggle-caret {
+  transform: rotate(180deg);
+}
+
+/* -- collapsible detail under each heading -- */
+
+/* 0fr → 1fr animates to the content's natural height, which max-height can't
+   do without hardcoding a number. visibility keeps the collapsed text out of
+   the accessibility tree instead of just hiding it visually. */
+.point-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.32s ease, visibility 0.32s;
+}
+
+.project-points li.open .point-collapse {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+/* both required for the 0fr row to actually clip the text */
+.point-collapse > .point-content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.point-content {
+  color: var(--muted);
+  padding-top: 4px;
+}
+
+.project-footer {
+  margin-top: 22px;
 }
 
 .project-links {
@@ -61,4 +168,11 @@
 
 .project-links a {
   color: var(--accent-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point-collapse,
+  .toggle-caret {
+    transition: none;
+  }
 }

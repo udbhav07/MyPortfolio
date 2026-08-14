@@ -1,27 +1,65 @@
 [
   {
     "name": "foldrive",
-    "subtitle": "Two-way file sync CLI for Google Drive",
+    "subtitle": "Two-way Google Drive file sync engine",
+    "featured": true,
     "stack": ["Python", "Google Drive REST API", "OAuth 2.0", "pytest"],
     "link": "",
     "github": "https://github.com/udbhav07/foldrive",
     "points": [
-      "Built a two-way sync tool pairing any local folder with any Google Drive folder — a mapping Google's own Drive for Desktop can't do — with git-style push/pull/status and per-folder schedules.",
-      "Designed a three-way diff engine (local vs remote vs last-synced state) that resolves additions, edits, deletions, and bidirectional conflicts without data loss.",
-      "Built crash- and network-resilient sync: interrupted runs resume from the last committed file, and offline periods self-heal on reconnect without duplicate transfers or data loss.",
-      "Cut repeat-sync cost by 178× (25 s → 0.14 s on a 336-file, 513 MiB folder) by re-hashing only files whose size or mtime changed, and eliminated redundant transfers through checksum matching of files already identical on both sides."
+      {
+        "heading": "Started from a gap in Google's own product, not a tutorial.",
+        "content": "Drive for Desktop cannot map an arbitrary local folder to an arbitrary Drive folder — it mirrors your entire Drive, or buries files in a \"Computers\" section your phone never sees. foldrive pairs exactly two folders, in either direction."
+      },
+      {
+        "heading": "Built the core as a three-way diff.",
+        "content": "Comparing two folders can't be done safely — with only \"here\" and \"there\", a missing file could mean deleted or never synced, and guessing wrong destroys data. Persisting a snapshot of the last successful sync as a third input dissolves the ambiguity, reducing everything to a diff over local, remote and last-known state. The classifier does no I/O at all, so the logic deciding your files' fate is testable without a network or a single mock."
+      },
+      {
+        "heading": "Shipped fourteen commands, not one script.",
+        "content": "setup, login, whoami, logout, init, status, push, pull, sync, ls, log, restore, autostart, tick — borrowing git's model, where status shows what would happen and touches nothing before push, pull or sync carry it out."
+      },
+      {
+        "heading": "Automatic background sync on a per-folder schedule.",
+        "content": "Pull and push run at independently configurable intervals — a folder can pull every 30 minutes and push every 50 — registered with the OS's own scheduler rather than a resident daemon. Timestamps advance only on success, so a machine that was offline, asleep or interrupted is simply still due, and catches itself up with no recovery code."
+      },
+      {
+        "heading": "Interrupted syncs resume instead of restarting.",
+        "content": "Progress is checkpointed every 25 transfers, so a crash or Ctrl-C costs a handful of re-uploads rather than the whole run. The snapshot is written to a temporary file and atomically renamed, so a crash mid-write can never leave it half-written — the one failure that would force a full re-sync."
+      },
+      {
+        "heading": "Deletion policy is the user's call, per side.",
+        "content": "Each side is independently trash or never_delete, so Drive can be set to keep everything forever while local cleanup works normally. Deletions are always soft — Recycle Bin locally, Drive trash remotely — and an anti-delete guard halts any run that would remove a large share of a folder, since a bug making one side look empty would otherwise report success while quietly emptying it."
+      },
+      {
+        "heading": "Google Docs, Sheets and Slides get four modes each.",
+        "content": "skip, download_only, upload_only or two_way, configurable per type. A local edit uploads back into the same Drive document — same id, share links and revision history, no duplicate. Sheets default to skip, because a Doc has no checksum and .xlsx silently mangles cross-sheet formulas, so a spreadsheet is safer untouched than round-tripped."
+      },
+      {
+        "heading": "Cut repeat scans by over 10×.",
+        "content": "Checksums are cached and re-computed only when a file's size or modification time changes — the path every scheduled run after the first takes. Scanning a 10,000-file folder dropped from 15.0s to 1.3s, making status fast enough to run casually rather than something you wait on."
+      }
     ]
   },
   {
     "name": "ACCESS AI",
     "subtitle": "AI-powered web accessibility tool · Team Project",
-    "stack": ["Flask", "BeautifulSoup", "Python", "HTML", "CSS", "JavaScript"],
+    "stack": ["Python", "Flask", "BeautifulSoup", "Google Gemini API", "Playwright", "NumPy"],
     "link": "",
     "github": "",
     "points": [
-      "Built an AI-powered web accessibility tool to detect and remediate issues such as missing alt text, incorrect form labels, and low-contrast elements.",
-      "Implemented automated website analysis using BeautifulSoup to identify accessibility violations through HTML parsing and DOM inspection.",
-      "Developed a visual validation system comparing original and modified webpages — preserving UI consistency while applying accessibility enhancements."
+      {
+        "heading": "Fixes live pages, not just flags them.",
+        "content": "An AI-powered accessibility tool that scrapes a live page and auto-remediates WCAG 2.1 AA violations, using Gemini to generate alt text from the image pixels themselves."
+      },
+      {
+        "heading": "Every contrast fix gated on the WCAG threshold.",
+        "content": "The contrast-remediation engine detects failures across all 4 CSS colour sources, gates every fix on the WCAG 4.5:1 ratio and re-verifies each AI-generated colour, with a deterministic fallback verified compliant across 5,832 backgrounds."
+      },
+      {
+        "heading": "Element-level proof the page still looks right.",
+        "content": "Playwright and NumPy run 6 DOM-diff checks per element — geometry, visibility and more — so a remediation that changed how the page renders is caught rather than shipped."
+      }
     ]
   },
   {
@@ -31,8 +69,14 @@
     "link": "",
     "github": "",
     "points": [
-      "Developed a full-stack movie discovery platform integrating the TMDB API for real-time movie information, search, genre filtering, and trending recommendations.",
-      "Implemented Firebase Authentication, personalized watchlists, and movie rating functionality to enhance user engagement."
+      {
+        "heading": "TMDB-backed discovery across 19 genres.",
+        "content": "Weekly trending, search and multi-select filtering across 19 genres, all built on the TMDB API."
+      },
+      {
+        "heading": "Recommendations seeded from your own library.",
+        "content": "Seeds from a user's top-rated and recently saved titles, fans out 3 parallel TMDB requests and ranks results by cross-seed overlap; all user data is secured with server-enforced Realtime Database rules scoping every read and write to the signed-in user's own subtree."
+      }
     ]
   }
 ]
