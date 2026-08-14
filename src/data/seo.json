@@ -1,0 +1,23 @@
+{
+  "_readme": "Search phrases for the homepage's <meta name=\"keywords\"> tag. vite.config.js reads this file at build time and injects the tag into index.html, so this stays the only place the list is written. Note that Google ignores the keywords meta tag entirely — treat this as the checklist of phrases the visible page copy should actually contain, not as a ranking lever.",
+  "keywords": [
+    "Udbhav Sai Kukkadapu",
+    "Udbhav Sai",
+    "Udbhav Kukkadapu",
+    "Udbhav Sai IIT Dhanbad",
+    "IIT Dhanbad",
+    "IIT ISM Dhanbad",
+    "computer science IIT Dhanbad",
+    "Amazon SDE intern",
+    "Amazon Pay intern",
+    "software engineer portfolio",
+    "foldrive",
+    "Google Drive sync CLI",
+    "backend developer India",
+    "event-driven architecture",
+    "distributed systems",
+    "React developer",
+    "Python developer",
+    "TypeScript developer"
+  ]
+}
