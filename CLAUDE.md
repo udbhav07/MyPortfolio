@@ -50,4 +50,9 @@ Empty-string fields (e.g. a project's `link`) mean "hide that UI" — components
 
 ## Deployment
 
-`vercel.json` has the SPA rewrite (all routes → `index.html`, needed for `/life` deep links) **and security headers including a CSP** (`script-src 'self'`; styles allow Google Fonts + `'unsafe-inline'` because React inline `style` attributes need it). If you add any external script/font/image source, the CSP must be updated in the same change or the deployed site silently blocks it — local dev won't show this because headers only apply on Vercel.
+Two targets, both fed by `npm run build` (output: `dist/`):
+
+- **Vercel** (live): every push to `main` auto-deploys. `vercel.json` has the SPA rewrite (all routes → `index.html`, needed for `/life` deep links) **and security headers including a CSP** (`script-src 'self'`; styles allow Google Fonts + `'unsafe-inline'` because React inline `style` attributes need it). If you add any external script/font/image source, the CSP must be updated in the same change or the deployed site silently blocks it — local dev won't show this because headers only apply on Vercel.
+- **Cloudflare Workers**: `wrangler.jsonc` serves `dist/` as static assets (`not_found_handling: "single-page-application"` is the rewrite equivalent); `public/_headers` carries the same security headers, since Cloudflare ignores `vercel.json`. Deploy with `npx wrangler deploy` after a build.
+
+**The CSP is duplicated in `vercel.json` and `public/_headers` — change both together.**

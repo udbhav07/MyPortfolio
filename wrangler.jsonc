@@ -1,0 +1,19 @@
+{
+  // Cloudflare Workers config for deploying the built site as static assets.
+  //
+  // There is no Worker script here — this project is a plain Vite SPA, so the
+  // Worker exists only to serve the contents of dist/. `npm run build` fills
+  // dist/, then `npx wrangler deploy` uploads it.
+  //
+  // This mirrors vercel.json: "single-page-application" is the equivalent of
+  // Vercel's rewrite rule, and the security headers live in public/_headers
+  // (Cloudflare ignores vercel.json entirely).
+  "name": "myportfolio",
+  "compatibility_date": "2026-08-31",
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html for any unmatched path so /life and /trips deep links
+    // reach the React router instead of 404ing.
+    "not_found_handling": "single-page-application"
+  }
+}

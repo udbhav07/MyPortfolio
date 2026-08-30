@@ -1,0 +1,12 @@
+# Response headers for the Cloudflare deploy. Vite copies everything in
+# public/ into dist/, so this ships with the build.
+#
+# Cloudflare does not read vercel.json, so these must be kept in sync with the
+# "headers" block there by hand. If you add an external script, font or image
+# source, update the CSP in BOTH files or the deployed site silently blocks it.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
