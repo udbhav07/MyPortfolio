@@ -8,6 +8,7 @@
   // This mirrors vercel.json: "single-page-application" is the equivalent of
   // Vercel's rewrite rule, and the security headers live in public/_headers
   // (Cloudflare ignores vercel.json entirely).
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "myportfolio",
   "compatibility_date": "2026-08-31",
   "assets": {
