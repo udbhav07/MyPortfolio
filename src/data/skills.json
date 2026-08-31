@@ -1,36 +1,29 @@
 [
   {
     "group": "Languages",
-    "items": ["C++", "Java", "JavaScript", "TypeScript", "Python"]
+    "items": ["C++", "JavaScript", "TypeScript"]
   },
   {
     "group": "Technologies",
     "items": [
-      "AWS Lambda",
-      "DynamoDB",
-      "EventBridge",
-      "SQS",
-      "AWS CDK",
+      "AWS",
       "Node.js",
-      "React",
-      "Flask",
-      "Firebase",
       "HTML",
       "CSS",
-      "Bootstrap"
+      "Express",
+      "MongoDB",
+      "MySQL"
     ]
   },
   {
     "group": "Concepts",
     "items": [
       "System Design",
-      "Event-Driven Architecture",
-      "Design Patterns",
-      "SOLID Principles",
-      "REST APIs",
-      "Database Design (NoSQL & SQL)",
-      "Infrastructure as Code",
-      "CI/CD Pipelines"
+      "Databases",
+      "Object-Oriented Programming",
+      "Operating Systems",
+      "Computer Networks",
+      "Cloud Computing"
     ]
   }
 ]

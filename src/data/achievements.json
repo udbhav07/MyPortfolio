@@ -1,17 +1,5 @@
 [
   {
-    "stat": "5★",
-    "title": "HackerRank Problem Solving",
-    "detail": "Achieved a 5-star rating in Problem Solving on HackerRank.",
-    "link": ""
-  },
-  {
-    "stat": "400+",
-    "title": "Problems Solved",
-    "detail": "Solved 400+ problems across LeetCode and Codeforces.",
-    "link": ""
-  },
-  {
     "stat": "AIR 2319",
     "title": "JEE Advanced",
     "detail": "All India Open Category rank in JEE Advanced 2023",
@@ -24,9 +12,21 @@
     "link": ""
   },
   {
+    "stat": "400+",
+    "title": "Problems Solved",
+    "detail": "Solved 400+ problems across LeetCode and Codeforces.",
+    "link": ""
+  },
+  {
     "stat": "AIR 182",
     "title": "AP EAPCET",
     "detail": "Open Category rank in AP EAMCET(AP EAPCET) 2023",
+    "link": ""
+  },
+  {
+    "stat": "5★",
+    "title": "HackerRank Problem Solving",
+    "detail": "Achieved a 5-star rating in Problem Solving on HackerRank.",
     "link": ""
   },
   {
