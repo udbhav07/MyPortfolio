@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import hobbies from '../data/hobbies.json'
 import SectionHeading from '../components/SectionHeading.jsx'
+import Disclosure from '../components/Disclosure.jsx'
 import './Hobbies.css'
 
 export default function Hobbies() {
@@ -14,8 +15,9 @@ export default function Hobbies() {
               <span className="hobby-icon" aria-hidden="true">
                 {hobby.icon}
               </span>
-              <h3>{hobby.name}</h3>
-              <p>{hobby.detail}</p>
+              <Disclosure heading={hobby.name}>
+                <p className="hobby-detail">{hobby.detail}</p>
+              </Disclosure>
             </article>
           ))}
         </div>

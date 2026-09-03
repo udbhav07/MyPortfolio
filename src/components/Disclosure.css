@@ -1,0 +1,105 @@
+/* Shared collapse used by Achievements, Leadership and Hobbies. Projects keeps
+   its own copy because its points are list items with bullet markers. */
+
+.disclosure-heading {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+/* the heading is the toggle — full width so the whole row is a hit target,
+   not just the words */
+.disclosure-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.disclosure[data-align='start'] .disclosure-toggle {
+  justify-content: space-between;
+  text-align: left;
+}
+
+/* caret sits right after the words so the pair reads as one centred unit,
+   rather than the text centring while the caret hugs the far edge */
+.disclosure[data-align='center'] .disclosure-toggle {
+  justify-content: center;
+  text-align: center;
+}
+
+.disclosure-toggle:hover {
+  color: var(--accent);
+}
+
+.disclosure-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.disclosure-caret {
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  line-height: 0.6; /* keeps the taller glyph from growing the row's height */
+  color: var(--accent);
+  transition: transform 0.25s ease;
+}
+
+.disclosure.open .disclosure-caret {
+  transform: rotate(180deg);
+}
+
+/* 0fr → 1fr animates to the content's natural height, which max-height can't do
+   without hardcoding a number. visibility keeps the closed text out of the
+   accessibility tree instead of just hiding it visually. */
+.disclosure-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.32s ease, visibility 0.32s;
+}
+
+.disclosure.open .disclosure-collapse {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+/* both required for the 0fr row to actually clip the content */
+.disclosure-content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* the gap under the heading lives inside the clipped box, so a closed card
+   collapses flush instead of holding empty space */
+.disclosure-content > :first-child {
+  padding-top: 8px;
+}
+
+/* the caret is sized for a full-width card; on a half-width phone card it
+   starts eating the room the heading needs */
+@media (max-width: 560px) {
+  .disclosure-toggle {
+    gap: 6px;
+  }
+
+  .disclosure-caret {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-collapse,
+  .disclosure-caret {
+    transition: none;
+  }
+}

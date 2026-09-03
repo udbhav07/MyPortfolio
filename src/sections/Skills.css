@@ -1,7 +1,28 @@
+/* Explicit column counts rather than auto-fit: auto-fit decides the track count
+   from the available width, so the stylesheet can't know when a row ended up
+   with a lone card — and that's exactly what the last-row rule below needs. */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+}
+
+@media (max-width: 940px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* an odd card last in a two-column grid is alone on its row — stretch it
+     across both tracks instead of leaving a hole beside it */
+  .skills-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .skills-card {
@@ -12,4 +33,5 @@
   font-size: 1.12rem;
   margin-bottom: 16px;
   color: var(--text);
+  text-align: center;
 }

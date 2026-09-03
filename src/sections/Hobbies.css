@@ -22,10 +22,9 @@
 
 .hobby-card h3 {
   font-size: 1.12rem;
-  margin-bottom: 6px;
 }
 
-.hobby-card p {
+.hobby-detail {
   color: var(--muted);
   font-size: 1.01rem;
 }
@@ -47,4 +46,37 @@
 .hobby-cta p {
   color: var(--muted);
   font-size: 1.03rem;
+}
+
+/* ---- phones ---- two per row; see the note in Achievements.css */
+@media (max-width: 560px) {
+  .hobby-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .hobby-card {
+    padding: 16px 14px;
+  }
+
+  .hobby-card:hover {
+    transform: none;
+  }
+
+  .hobby-icon {
+    font-size: 1.55rem;
+    margin-bottom: 8px;
+  }
+
+  .hobby-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .hobby-detail {
+    font-size: 0.9rem;
+  }
+
+  .hobby-cta {
+    padding: 22px 18px;
+  }
 }

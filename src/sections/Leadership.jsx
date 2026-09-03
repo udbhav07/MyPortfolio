@@ -1,5 +1,6 @@
 import leadership from '../data/leadership.json'
 import SectionHeading from '../components/SectionHeading.jsx'
+import Disclosure from '../components/Disclosure.jsx'
 import './Leadership.css'
 
 export default function Leadership() {
@@ -13,12 +14,13 @@ export default function Leadership() {
               <span className="lead-icon" aria-hidden="true">
                 {item.icon}
               </span>
-              <div>
-                <h3>{item.title}</h3>
-                <p className="lead-org">
-                  {item.org} · {item.period}
-                </p>
-                <p className="lead-detail">{item.detail}</p>
+              <div className="lead-body">
+                <Disclosure heading={item.title} align="center">
+                  <p className="lead-org">
+                    {item.org} · {item.period}
+                  </p>
+                  <p className="lead-detail">{item.detail}</p>
+                </Disclosure>
               </div>
             </article>
           ))}

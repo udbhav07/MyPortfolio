@@ -25,10 +25,51 @@
 
 .ach-card h3 {
   font-size: 1.1rem;
-  margin-bottom: 6px;
 }
 
-.ach-card p {
+.ach-detail {
   color: var(--muted);
   font-size: 0.99rem;
+}
+
+.ach-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--accent);
+}
+
+/* ---- phones ----
+   Two per row instead of one. At 393px a full-width card spends ~180px of
+   height on a single line of text, so the section reads as a long column of
+   mostly-empty boxes. Halving the width and shrinking the type turns six cards
+   into three compact rows. */
+@media (max-width: 560px) {
+  .ach-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .ach-card {
+    padding: 16px 14px;
+  }
+
+  /* hover lift is meaningless on touch and only causes jitter while scrolling */
+  .ach-card:hover {
+    transform: none;
+  }
+
+  .ach-stat {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+
+  .ach-card h3 {
+    font-size: 0.92rem;
+  }
+
+  .ach-detail {
+    font-size: 0.88rem;
+  }
 }

@@ -1,7 +1,23 @@
+/* explicit columns so the last-row rule below can tell when a card is alone —
+   see the same note in Skills.css */
 .lead-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
+}
+
+/* an odd card last in a two-column grid is alone on its row — stretch it
+   across both tracks instead of leaving a hole beside it */
+.lead-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* the awkward middle: too narrow for two columns of long titles, too wide for
+   the compact phone card below */
+@media (min-width: 561px) and (max-width: 640px) {
+  .lead-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .lead-card {
@@ -15,9 +31,15 @@
   line-height: 1;
 }
 
+/* takes the rest of the row so the centred heading centres on the text column
+   rather than on the whole card */
+.lead-body {
+  flex: 1;
+  min-width: 0;
+}
+
 .lead-card h3 {
   font-size: 1.12rem;
-  margin-bottom: 4px;
 }
 
 .lead-org {
@@ -30,4 +52,42 @@
 .lead-detail {
   color: var(--muted);
   font-size: 1.01rem;
+}
+
+/* ---- phones ---- two per row; see the note in Achievements.css */
+@media (max-width: 560px) {
+  .lead-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* icon above the text rather than beside it — inside a half-width card, a
+     side-by-side icon leaves the title a sliver to wrap in */
+  .lead-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 14px;
+  }
+
+  .lead-icon {
+    font-size: 1.55rem;
+  }
+
+  .lead-body {
+    width: 100%;
+  }
+
+  .lead-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .lead-org {
+    font-size: 0.78rem;
+    margin-bottom: 8px;
+  }
+
+  .lead-detail {
+    font-size: 0.9rem;
+  }
 }

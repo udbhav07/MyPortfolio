@@ -3,41 +3,30 @@ import projects from '../data/projects.json'
 import SectionHeading from '../components/SectionHeading.jsx'
 import './Projects.css'
 
-// A project with this many highlights or fewer shows them in full — there's
-// nothing to gain by hiding two sentences. Past it, each highlight starts
-// collapsed to its heading.
-const AUTO_SHOW_LIMIT = 4
+// How many headings a card shows before the rest go behind "Show N more". Cards
+// with this many points or fewer show every heading straight away.
+const VISIBLE_HEADING_LIMIT = 4
 
-// On a card long enough to collapse, this many points still start open, so it
-// says something at a glance instead of presenting a wall of shut headings.
-const DEFAULT_OPEN_COUNT = 3
-
-// One highlight. It owns its own open/closed state, so opening this point
-// leaves every other point on the card exactly as it was. `startsOpen` is read
-// only on the first render — after that the point is whatever the reader last
-// set it to, so an opening point can still be closed again.
-function ProjectPoint({ point, contentId, isAlwaysOpen, startsOpen }) {
-  const [isOpen, setIsOpen] = useState(startsOpen)
-  const isContentVisible = isAlwaysOpen || isOpen
+// One highlight, collapsed to its heading until the reader opens it. It owns its
+// own open/closed state, so opening this point leaves every other point on the
+// card exactly as it was.
+function ProjectPoint({ point, contentId }) {
+  const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <li className={isContentVisible ? 'open' : ''}>
-      {isAlwaysOpen ? (
-        <strong className="point-heading">{point.heading}</strong>
-      ) : (
-        <button
-          type="button"
-          className="point-heading point-toggle"
-          aria-expanded={isOpen}
-          aria-controls={contentId}
-          onClick={() => setIsOpen((wasOpen) => !wasOpen)}
-        >
-          <span>{point.heading}</span>
-          <span className="toggle-caret" aria-hidden="true">
-            ▾
-          </span>
-        </button>
-      )}
+    <li className={isOpen ? 'open' : ''}>
+      <button
+        type="button"
+        className="point-heading point-toggle"
+        aria-expanded={isOpen}
+        aria-controls={contentId}
+        onClick={() => setIsOpen((wasOpen) => !wasOpen)}
+      >
+        <span>{point.heading}</span>
+        <span className="toggle-caret" aria-hidden="true">
+          ▾
+        </span>
+      </button>
 
       {/* stays mounted so the open/close can animate; CSS hides it */}
       <div className="point-collapse" id={contentId}>
@@ -89,11 +78,19 @@ function InstallCommand({ command }) {
 }
 
 function ProjectCard({ project, isFeatured }) {
-  // short lists are shown in full; long ones collapse point by point
-  const isAlwaysOpen = project.points.length <= AUTO_SHOW_LIMIT
+  // whether the headings past the first four are showing
+  const [areAllPointsShown, setAreAllPointsShown] = useState(false)
 
   // each point's content needs a stable id for its button's aria-controls
   const cardId = project.name.toLowerCase().replace(/\s+/g, '-')
+
+  const hiddenCount = project.points.length - VISIBLE_HEADING_LIMIT
+  const hasHiddenPoints = hiddenCount > 0
+
+  const visiblePoints =
+    hasHiddenPoints && !areAllPointsShown
+      ? project.points.slice(0, VISIBLE_HEADING_LIMIT)
+      : project.points
 
   return (
     <article className={`card project-card ${isFeatured ? 'featured' : ''}`}>
@@ -106,16 +103,28 @@ function ProjectCard({ project, isFeatured }) {
 
         {/* every point is a {heading, content} pair — see projects.json */}
         <ul className="project-points">
-          {project.points.map((point, index) => (
+          {visiblePoints.map((point, index) => (
             <ProjectPoint
               key={point.heading}
               point={point}
               contentId={`${cardId}-point-${index}`}
-              isAlwaysOpen={isAlwaysOpen}
-              startsOpen={index < DEFAULT_OPEN_COUNT}
             />
           ))}
         </ul>
+
+        {hasHiddenPoints && (
+          <button
+            type="button"
+            className="points-more"
+            aria-expanded={areAllPointsShown}
+            onClick={() => setAreAllPointsShown((wasShown) => !wasShown)}
+          >
+            {areAllPointsShown ? 'Show less' : `Show ${hiddenCount} more`}
+            <span className="more-caret" aria-hidden="true">
+              ▾
+            </span>
+          </button>
+        )}
       </div>
 
       <footer className="project-footer">

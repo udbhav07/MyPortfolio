@@ -216,6 +216,43 @@
   padding-top: 4px;
 }
 
+/* reveals the headings past the first four. sits at the bullets' text indent
+   rather than the card edge, so it reads as the end of the list. */
+.points-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  margin-left: 20px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.points-more:hover {
+  text-decoration: underline;
+}
+
+.points-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.points-more .more-caret {
+  font-size: 1.3rem;
+  line-height: 0.6; /* same trick as .toggle-caret — don't grow the row */
+  transition: transform 0.25s ease;
+}
+
+.points-more[aria-expanded='true'] .more-caret {
+  transform: rotate(180deg);
+}
+
 .project-footer {
   margin-top: 22px;
 }
@@ -247,7 +284,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .point-collapse,
-  .toggle-caret {
+  .toggle-caret,
+  .points-more .more-caret {
     transition: none;
   }
 }
