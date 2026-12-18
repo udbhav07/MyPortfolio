@@ -17,13 +17,10 @@
       "AWS CDK"
     ],
     "highlights": [
-      "Architected and shipped an event-driven analytics platform that ingests health metrics from CloudWatch and Pinot, computes period-over-period comparisons with per-dimension breakdowns, and generates AI-powered root-cause insights using Amazon Bedrock.",
-      "Accelerated metric ingestion by fetching 5 metrics in parallel with exponential back-off and recursive binary sub-division (up to 8 levels) for large cadences — ingesting ~20 metrics in ~3 minutes and eliminating manual dashboard aggregation.",
-      "Built a fault-tolerant serverless architecture using AWS Lambda, EventBridge, SQS, DynamoDB Streams, cross-account STS, KMS, and AWS CDK with retry mechanisms, dead-letter queues, and graceful error handling.",
-      "Developed a React onboarding portal and a dynamic Handlebars email engine rendering responsive HTML reports with metric tables, trend visualizations, and RYG indicators — delivering emails at ~30-second latency via Amazon SES.",
-      "Engineered configurable derived metrics and automatic dimension expansion, enabling multi-tenant onboarding of new metrics and apps through a frontend entry with zero application code changes.",
-      "Designed the low-level system architecture — data models, sequence diagrams, and failure-handling workflows — clearing the design review in a single iteration."
+      "Architected and implemented an event-driven analytics and notification platform that turns health metrics into period-over-period reports with AI-powered insights via Amazon Bedrock.",
+      "Built a fault-tolerant serverless backend on AWS (Lambda, EventBridge, SQS, DynamoDB) with parallel metric ingestion, replacing manual dashboard aggregation with automated email reports.",
+      "Developed a React onboarding portal and configurable metrics model that let new teams and metrics onboard with zero code changes."
     ],
-    "certificate" : "https://drive.google.com/file/d/1_MbC3S_8HD7f7NT1Rd4vLdvmAJUCYRnT/view"
+    "certificate": "https://drive.google.com/file/d/1_MbC3S_8HD7f7NT1Rd4vLdvmAJUCYRnT/view"
   }
 ]

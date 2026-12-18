@@ -14,32 +14,16 @@
         "content": "Drive for Desktop mirrors your entire Drive, or buries files in a \"Computers\" section your phone never sees. foldrive pairs exactly two folders, in either direction."
       },
       {
-        "heading": "Built the core as a three-way diff.",
-        "content": "With only \"here\" and \"there\", a missing file could mean deleted or never synced — and guessing wrong destroys data. Persisting the last successful sync as a third input dissolves the ambiguity. The classifier does no I/O, so the logic deciding your files' fate is testable without a network."
+        "heading": "Three-way diff and customizable conflict management.",
+        "content": "With only \"here\" and \"there\", a missing file could mean deleted or never synced — and guessing wrong destroys data. Persisting the last successful sync as a third input dissolves the ambiguity. When the same file changes on both sides, nothing is lost: the newer version keeps the original name and the other is saved beside it, e.g. notes (drive copy).docx. Before any transfer, foldrive asks once per conflict: keep both, local wins, Drive wins or skip, with the option to apply that choice to all remaining conflicts."
       },
       {
-        "heading": "Shipped fourteen commands, not one script.",
-        "content": "setup, login, whoami, logout, init, status, push, pull, sync, ls, log, restore, autostart, tick — borrowing git's model, where status shows what would happen before push, pull or sync carry it out."
+        "heading": "Shipped fourteen commands along with automatic, crash-safe sync.",
+        "content": "setup, login, whoami, logout, init, status, push, pull, sync, ls, log, restore, autostart, tick, similar to Git's CLI model, where status shows what would happen before push, pull or sync carry it out. Sync runs automatically on a customizable per-folder schedule, and an interrupted sync picks up where it left off."
       },
       {
-        "heading": "Automatic background sync on a per-folder schedule.",
-        "content": "Pull and push run at independently configurable intervals, registered with the OS's own scheduler rather than a resident daemon. Timestamps advance only on success, so a machine that was offline is simply still due and catches itself up."
-      },
-      {
-        "heading": "Interrupted syncs resume instead of restarting.",
-        "content": "Progress is checkpointed every 25 transfers, so a crash costs a handful of re-uploads rather than the whole run. The snapshot is written to a temporary file and atomically renamed, so it can never be left half-written."
-      },
-      {
-        "heading": "Deletion policy is the user's call, per side.",
-        "content": "Each side is independently trash or never_delete. Deletions are always soft — Recycle Bin locally, Drive trash remotely — and an anti-delete guard halts any run that would remove a large share of a folder."
-      },
-      {
-        "heading": "Google Docs, Sheets and Slides get four modes each.",
-        "content": "skip, download_only, upload_only or two_way, configurable per type. A local edit uploads back into the same Drive document — same id, share links and revision history. Sheets default to skip, since .xlsx silently mangles cross-sheet formulas."
-      },
-      {
-        "heading": "Cut repeat scans by over 10×.",
-        "content": "Checksums are cached and re-computed only when a file's size or modification time changes. Scanning a 10,000-file folder dropped from 15.0s to 1.3s, making status fast enough to run casually."
+        "heading": "Safe deletions, Google Docs support and few safety guards.",
+        "content": "Deletion policy is customizable per side: soft deletions or never delete, in Drive, locally or both. A mass-delete guard detects when a large share of a folder is about to be removed and asks before going ahead. A Google Doc named Notes syncs as Notes.docx, and uploads write back into the same Drive document, keeping its id, share links and version history with no duplicates. Progress is checkpointed every 25 transfers, and cached checksums cut a 10,000-file scan from 15.0s to 1.3s."
       }
     ]
   },
